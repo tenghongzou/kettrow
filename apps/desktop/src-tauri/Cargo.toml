@@ -1,0 +1,32 @@
+[package]
+name = "rlpa-desktop"
+description = "rlpa GUI (Tauri 2): desktop and Android"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "rlpa_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rlpa-core = { path = "../../../crates/rlpa-core" }
+rqrr = "0.10"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "gif"] }
+
+# 桌面：PC/SC、序列埠、QMI/MBIM
+[target.'cfg(not(target_os = "android"))'.dependencies]
+rlpa-api = { path = "../../../crates/rlpa-api", features = ["pcsc", "at", "qmi", "mbim", "simulator"] }
+
+# Android：讀卡通道由 Kotlin 外掛提供（OMAPI／USB CCID），相機掃 QR
+[target.'cfg(target_os = "android")'.dependencies]
+rlpa-api = { path = "../../../crates/rlpa-api", features = ["simulator"] }
+tauri-plugin-barcode-scanner = "2"
+hex = "0.4"

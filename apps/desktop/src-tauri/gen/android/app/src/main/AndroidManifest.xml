@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- USB OTG 讀卡機（CCID）；沒有 USB host 的裝置仍可安裝 -->
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <!-- AndroidTV support -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+
+    <!-- Android 11+ 套件可見性：查詢能處理 LPA: 啟用碼的 App（EasyEUICC、卡片廠商 App），
+         卡片不允許本 App 存取時可以把啟用碼轉交給它們。
+         EasyEUICC 的 intent-filter 有 sspPrefix="1$"，下面的 <intent> 寫不出這個條件，
+         系統會判定不符而隱藏它（2026-12 模擬器實測），所以已知的 LPA App 要另外用套件名稱列出；
+         列出的 App 仍要真的能處理 LPA: 啟用碼才會顯示 -->
+    <queries>
+        <package android:name="im.angry.easyeuicc" />
+        <package android:name="im.angry.openeuicc" />
+        <package android:name="chat.jmp.simmanager" />
+        <package android:name="esim.me" />
+        <package android:name="com.elink.xesim" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="LPA" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="lpa" />
+        </intent>
+    </queries>
+
+    <application
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.rlpa_desktop"
+        android:usesCleartextTraffic="${usesCleartextTraffic}">
+        <activity
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"
+            android:launchMode="singleTask"
+            android:label="@string/main_activity_title"
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <!-- AndroidTV support -->
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <provider
+          android:name="androidx.core.content.FileProvider"
+          android:authorities="${applicationId}.fileprovider"
+          android:exported="false"
+          android:grantUriPermissions="true">
+          <meta-data
+            android:name="android.support.FILE_PROVIDER_PATHS"
+            android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

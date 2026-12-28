@@ -1,0 +1,17 @@
+/target
+*.log
+
+# Hugo 輸出
+site/public/
+site/resources/
+site/.hugo_build.lock
+site/.wrangler/
+
+# 簽章金鑰絕不進 repo
+keystore.properties
+community-keystore.properties
+*.jks
+*.keystore
+
+/dist/
+__pycache__/

@@ -1,0 +1,15 @@
+[package]
+name = "rlpa-jni"
+description = "Android JNI bindings for rlpa (APDU transport implemented in Kotlin via callbacks)"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rlpa-core = { path = "../rlpa-core" }
+rlpa-api = { path = "../rlpa-api" }
+jni = "0.21"

@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = ["crates/rlpa-core", "crates/rlpa-pcsc", "crates/rlpa-at", "crates/rlpa-qmi", "crates/rlpa-mbim", "crates/rlpa-api", "crates/rlpa-cli", "crates/rlpa-jni", "apps/desktop/src-tauri"]
+# 桌面 App 需要 WebView 開發套件，預設不建置（CI 也不建）；用 pnpm tauri build 建置
+default-members = ["crates/rlpa-core", "crates/rlpa-pcsc", "crates/rlpa-at", "crates/rlpa-qmi", "crates/rlpa-mbim", "crates/rlpa-api", "crates/rlpa-cli", "crates/rlpa-jni"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license-file = "LICENSE.md"
+rust-version = "1.80"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+# 不用 panic = "abort"：JNI 需要 catch_unwind，避免 panic 直接讓 Android App 閃退
+
+# pcsc 在 debug 建置遇到不認得的錯誤碼會直接 panic；關掉後改回傳 UnknownError
+[profile.dev.package.pcsc]
+debug-assertions = false

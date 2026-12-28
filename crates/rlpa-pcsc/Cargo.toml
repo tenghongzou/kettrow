@@ -1,0 +1,11 @@
+[package]
+name = "rlpa-pcsc"
+description = "PC/SC (USB smart card reader) transport for rlpa"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rlpa-core = { path = "../rlpa-core", default-features = false }
+pcsc = "2"

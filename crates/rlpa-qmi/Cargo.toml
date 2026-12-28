@@ -1,0 +1,10 @@
+[package]
+name = "rlpa-qmi"
+description = "QMI (/dev/cdc-wdm) UIM transport for rlpa, for Qualcomm-based cellular modems"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rlpa-core = { path = "../rlpa-core", default-features = false }

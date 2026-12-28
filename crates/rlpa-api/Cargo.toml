@@ -1,0 +1,26 @@
+[package]
+name = "rlpa-api"
+description = "JSON request/response layer over rlpa-core, shared by CLI, Android (JNI) and desktop GUI"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rlpa-core = { path = "../rlpa-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rlpa-pcsc = { path = "../rlpa-pcsc", optional = true }
+rlpa-at = { path = "../rlpa-at", optional = true }
+rlpa-qmi = { path = "../rlpa-qmi", optional = true }
+rlpa-mbim = { path = "../rlpa-mbim", optional = true }
+hex = "0.4"
+
+[features]
+default = []
+pcsc = ["dep:rlpa-pcsc"]
+at = ["dep:rlpa-at"]
+qmi = ["dep:rlpa-qmi"]
+mbim = ["dep:rlpa-mbim"]
+# 「模擬卡」連接方式：不需硬體即可操作完整流程（展示、介面開發）
+simulator = ["rlpa-core/simulator"]

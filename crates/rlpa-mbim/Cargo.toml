@@ -1,0 +1,10 @@
+[package]
+name = "rlpa-mbim"
+description = "MBIM (/dev/cdc-wdm) MS UICC Low Level Access transport for rlpa"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+rlpa-core = { path = "../rlpa-core", default-features = false }

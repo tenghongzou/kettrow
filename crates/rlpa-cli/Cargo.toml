@@ -1,0 +1,26 @@
+[package]
+name = "rlpa-cli"
+description = "rlpa command line: manage eSIM profiles on SGP.22 eUICCs"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "rlpa"
+path = "src/main.rs"
+
+[features]
+default = ["pcsc", "at", "qmi", "mbim"]
+pcsc = ["rlpa-api/pcsc"]
+at = ["rlpa-api/at"]
+qmi = ["rlpa-api/qmi"]
+mbim = ["rlpa-api/mbim"]
+
+[dependencies]
+rlpa-core = { path = "../rlpa-core" }
+rlpa-api = { path = "../rlpa-api" }
+sys-locale = "0.3"
+clap = { version = "4", features = ["derive", "env"] }
+serde_json = "1"
+serde = "1"
